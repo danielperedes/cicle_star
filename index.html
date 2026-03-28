@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cicle Star Bacaxá - Loja de Bicicletas em Saquarema RJ | Qualidade e Preços Acessíveis</title>
+    <meta name="description" content="Sua bike perfeita na Cicle Star Bacaxá, Saquarema-RJ. Bicicletas, motos elétricas, peças, manutenção. Atendimento excelente, parcelamento em até 10x. Rua Prof. Souza, 36 - Loja 4.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #333; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Cores: Preto #000, Branco #fff, Verde #00a676 (esporte/mobilidade) */
+        :root { --primary: #00a676; --dark: #000; --light: #f8f9fa; }
+
+        /* Animações */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .fade-in { animation: fadeInUp 0.8s ease forwards; }
+        .hover-scale { transition: transform 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.05); }
+
+        /* Header */
+        header { position: fixed; top: 0; width: 100%; background: rgba(0,0,0,0.9); z-index: 1000; padding: 1rem 0; transition: all 0.3s; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: #fff; text-decoration: none; font-weight: 500; }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; }
+        .hamburger span { width: 25px; height: 3px; background: #fff; margin: 3px 0; transition: 0.3s; }
+
+        /* Hero */
+        #hero { height: 100vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1558618047-3c8c76bbb17e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; }
+        .hero-content h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; }
+        .hero-content p { font-size: 1.3rem; margin-bottom: 2rem; max-width: 600px; }
+        .cta-btn { background: var(--primary); color: #fff; padding: 1rem 2.5rem; font-size: 1.2rem; font-weight: 600; border: none; border-radius: 50px; text-decoration: none; display: inline-block; animation: pulse 2s infinite; }
+
+        /* Seções */
+        section { padding: 5rem 0; }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; color: var(--dark); }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .card { background: #fff; border-radius: 20px; padding: 2rem; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); opacity: 0; }
+        .card i { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; }
+        .stars { color: #ffd700; font-size: 1.5rem; }
+
+        /* Produtos */
+        .product-card { background: linear-gradient(135deg, #fff, var(--light)); border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,166,118,0.1); transition: transform 0.3s; }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; }
+        .product-card h3 { padding: 1rem; color: var(--dark); }
+
+        /* Diferenciais */
+        .diferenciais { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+
+        /* Avaliações */
+        .testimonial { background: var(--light); padding: 2rem; border-radius: 15px; text-align: center; font-style: italic; }
+
+        /* Localização */
+        #map { height: 400px; border-radius: 15px; margin-top: 2rem; }
+        #localizacao iframe { width: 100%; height: 100%; border: none; }
+
+        /* Contato */
+        .contato-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: center; }
+        .contato-item i { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; }
+
+        /* WhatsApp Flutuante */
+        .whatsapp { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 4px 12px rgba(37,211,102,0.4); animation: pulse 2s infinite; z-index: 1000; text-decoration: none; }
+
+        /* Rodapé */
+        footer { background: var(--dark); color: #fff; text-align: center; padding: 2rem; }
+        .social-icons { display: flex; justify-content: center; gap: 1rem; margin-top: 1rem; }
+        .social-icons a { color: #fff; font-size: 1.5rem; }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { position: fixed; top: 70px; left: -100%; width: 100%; height: calc(100vh - 70px); background: var(--dark); flex-direction: column; justify-content: start; align-items: center; padding-top: 2rem; transition: 0.3s; }
+            .nav-links.active { left: 0; }
+            section { padding: 3rem 0; }
+            h2 { font-size: 2rem; }
+        }
+
+        /* Scroll Animations */
+        .observe { opacity: 0; transform: translateY(50px); transition: all 0.8s; }
+        .observe.reveal { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Cicle Star Bacaxá</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#diferenciais">Diferenciais</a></li>
+                <li><a href="#avaliacoes">Avaliações</a></li>
+                <li><a href="#localizacao">Local</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content fade-in">
+            <h1>Sua bike perfeita está na Cicle Star Bacaxá</h1>
+            <p>Qualidade, preço justo e atendimento de excelência em Saquarema [web:17].</p>
+            <a href="https://wa.me/552226533240" class="cta-btn" target="_blank">Fale no WhatsApp</a>
+        </div>
+    </section>
+
+    <section id="sobre" class="observe">
+        <div class="container">
+            <h2>Sobre a Loja</h2>
+            <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 800px; margin: 0 auto; text-align: center;">
+                <p>Loja especializada em bicicletas e acessórios em Saquarema-RJ. Equipe atenciosa e experiente, com atendimento elogiado pelos clientes da região [web:13][web:21].</p>
+                <div class="stars">⭐⭐⭐⭐⭐ 4,5 (mais de 150 avaliações)</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produtos" class="observe" style="background: var(--light);">
+        <div class="container">
+            <h2>Produtos e Serviços</h2>
+            <div class="cards">
+                <div class="product-card hover-scale">
+                    <img src="https://images.unsplash.com/photo-1600439510288-3294e7e8cd2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Mountain Bike" [web:29]>
+                    <h3>Bicicletas Mountain Bike</h3>
+                </div>
+                <div class="product-card hover-scale">
+                    <img src="https://images.unsplash.com/photo-1558618047-3c8c76bbb17e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Speed" [web:28]>
+                    <h3>Bicicletas Speed</h3>
+                </div>
+                <div class="product-card hover-scale">
+                    <img src="https://images.unsplash.com/photo-1570784332177-f9dfb6e8741f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Urbana">
+                    <h3>Bicicletas Urbana</h3>
+                </div>
+                <div class="product-card hover-scale">
+                    <img src="https://images.unsplash.com/photo-1601001435888-ceadad5a3ff8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Moto Elétrica">
+                    <h3>Moto Elétrica</h3>
+                </div>
+                <div class="product-card hover-scale">
+                    <img src="https://images.unsplash.com/photo-1582909541642-7370f8b73b34?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Peças">
+                    <h3>Peças e Acessórios</h3>
+                </div>
+                <div class="product-card hover-scale">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Manutenção">
+                    <h3>Manutenção Técnica</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="diferenciais" class="observe">
+        <div class="container">
+            <h2>Diferenciais</h2>
+            <div class="diferenciais cards">
+                <div class="card fade-in">
+                    <i class="fas fa-users"></i>
+                    <h3>Atendimento Excelente</h3>
+                    <p>Equipe paciente e especializada [web:21].</p>
+                </div>
+                <div class="card fade-in">
+                    <i class="fas fa-tags"></i>
+                    <h3>Preços Acessíveis</h3>
+                    <p>Melhores valores da região.</p>
+                </div>
+                <div class="card fade-in">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Parcelamento 10x</h3>
+                    <p>Sem juros em compras selecionadas [web:21].</p>
+                </div>
+                <div class="card fade-in">
+                    <i class="fas fa-boxes"></i>
+                    <h3>Variedade Completa</h3>
+                    <p>Tudo para ciclismo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ajuda" class="observe" style="background: var(--light);">
+        <div class="container">
+            <h2>Não sabe qual bike escolher?</h2>
+            <p style="text-align: center; font-size: 1.2rem; max-width: 600px; margin: 0 auto 3rem;">Entre em contato com nossa equipe para ajuda personalizada e encontre a bike ideal para você!</p>
+            <div style="text-align: center;">
+                <a href="https://wa.me/552226533240" class="cta-btn" target="_blank">Receba Ajuda Agora</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="avaliacoes" class="observe">
+        <div class="container">
+            <h2>Avaliações de Clientes</h2>
+            <div class="cards">
+                <div class="testimonial">"Atendimento excelente, equipe muito atenciosa e paciente."</div>
+                <div class="testimonial">"Ótimos preços e facilidade no pagamento."</div>
+                <div class="testimonial">"Melhor loja de bikes da região [web:17]."</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="localizacao" class="observe">
+        <div class="container">
+            <h2>Nos Visite</h2>
+            <p>Rua Prof. Souza, 36 - Loja 4 - Bacaxá, Saquarema - RJ [web:15].</p>
+            <div id="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3677.489340228228!2d-42.606228385099!3d-22.899999885474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsTUzJzYwLjAiUyA0MsKwMzYnMjQuMiJX!5e0!3m2!1spt-BR!2sbr!4v1733070000000" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="#" class="cta-btn">Como Chegar</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="observe" style="background: var(--dark); color: #fff;">
+        <div class="container">
+            <h2 style="color: #fff;">Contato</h2>
+            <div class="contato-info">
+                <div class="contato-item">
+                    <i class="fas fa-phone"></i>
+                    <p>(22) 2653-3240</p>
+                </div>
+                <div class="contato-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <p>WhatsApp para Orçamentos</p>
+                </div>
+                <div class="contato-item">
+                    <i class="fas fa-clock"></i>
+                    <p>Seg-Sáb até 17:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Cicle Star Bacaxá. Todos os direitos reservados. Loja de bicicletas em Saquarema-RJ.</p>
+            <div class="social-icons">
+                <a href="https://instagram.com/cicle_star" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://facebook.com/CicleStar" target="_blank"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/552226533240?text=Olá!%20Vi%20o%20site%20da%20Cicle%20Star%20e%20quero%20saber%20mais!" class="whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Menu Mobile
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        });
+        document.querySelectorAll('.observe').forEach(el => observer.observe(el));
+
+        // Header Scroll
+        window.addEventListener('scroll', () => {
+            document.querySelector('header').style.background = window.scrollY > 100 ? 'rgba(0,0,0,0.95)' : 'rgba(0,0,0,0.9)';
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
